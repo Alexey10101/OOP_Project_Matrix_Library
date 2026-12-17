@@ -1,0 +1,11 @@
+cd "D:\Programs\VSCode\Курсовая работа\Проект"
+$env:PATH = "C:\msys64\ucrt64\bin;$env:PATH"
+
+При первой настройке CMake скачает GoogleTest, если он ещё не установлен:
+cmake -S . -B build -G Ninja -DCMAKE_CXX_COMPILER=g++
+cmake --build build
+
+Для сборки только библиотеки нужно добавить -DBUILD_TESTING=OFF к команде настройки CMake
+
+Запуск тестов:
+ctest --test-dir build --output-on-failure
